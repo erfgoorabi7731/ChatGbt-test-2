@@ -1,0 +1,369 @@
+/* ======================================= 
+        RESET-Code
+=======================================*/
+
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.product-container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+
+
+
+/*مواردی که باید خودت پیاده‌سازی کنی
+
+- استفاده از Mobile-first
+- استفاده از Media Query
+- استفاده از Flexbox
+- استفاده از max-width
+- استفاده از واحدهای مناسب مانند %، rem و px
+- جلوگیری از Overflow
+ - استفاده از تصویر با max-width: 100% */
+
+
+/*=====================
+    Header
+=====================*/
+.header {
+    display: none;
+    background-color: rgb(186, 180, 131);
+    padding: 25px;
+    box-shadow: 0 0 10px #000;
+    margin-bottom: 30px;
+}
+
+.header .product-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: block;
+    color: #FFF;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+.header .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header .nav-menu .nav-link {
+    font-size: 20px;
+    color: #fff;
+    padding: 5px 10px;
+    display: block;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.header .nav-menu .nav-link::after {
+    content: "^";
+    color: #fff;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%)translateX(50%);
+    position: absolute;
+    display: none;
+}
+
+.header .nav-menu .nav-link:hover {
+    color: black;
+}
+
+.header .nav-menu .nav-link:hover::after {
+    display: block;
+    color: black;
+}
+
+
+.header .nav-icon {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header .nav-icon .nav-link {
+    font-size: 18px;
+    color: #fff;
+    display: block;
+    transition: color 0.3s;
+}
+
+.header .nav-icon .nav-link:hover {
+    color: #000;
+}
+
+
+
+
+
+
+
+/*=====================
+    Main
+=====================*/
+
+
+
+/* productImage */
+
+.product-image {
+    width: 100%;
+    height: 500px;
+    /* اگه بخوام height: به نسبت صفحه نمایش ارتفاع بگیره چی ؟ مثلا نصف صفحه ای که دیده میشه یا تابع calc; */
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #000;
+
+}
+
+
+.product-image img {
+    display: block;
+    object-fit: contain;
+}
+
+.big-product-image {
+    display: none;
+
+}
+
+/* productInfo */
+
+.product-info {
+    padding: 20px;
+}
+
+
+.product-info .title {
+    font-size: 19px;
+    font-weight: 700;
+    color: rgb(68, 67, 67);
+    margin-bottom: 15px;
+}
+
+.product-info .description {
+    font-size: 15px;
+    color: rgb(115, 113, 113);
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.product-info .price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+}
+
+
+.price span {
+    font-size: 19px;
+    color: rgb(117, 116, 116);
+}
+
+.price span b {
+    font-size: 23px;
+    font-weight: 700;
+    color: rgb(68, 67, 67);
+}
+
+.price .count {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.price .count button {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+    background-color: rgb(205, 205, 201);
+    box-shadow: 0 0 10px #000;
+
+}
+
+
+.allcards {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 30px;
+}
+
+.card {
+    height: 100%;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 2px solid rgb(120, 114, 66);
+    box-shadow: 0 0 10px #000;
+}
+
+.card img {
+    object-fit: contain;
+}
+
+
+.buy {
+    width: 100%;
+    border-radius: 20px;
+    background-color: rgb(186, 180, 131);
+
+    text-align: center;
+    height: 50px;
+    color: rgb(57, 56, 56);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    box-shadow: 0 0 10px #000;
+
+    transition: color 0.3s, background 0.3s;
+}
+
+.buy:hover {
+    background-color: rgb(9, 39, 9);
+    color: #fff;
+}
+
+/* Media-Query */
+
+@media(min-width:768px) {
+
+    .header {
+        display: block;
+    }
+
+    .product-image {
+        width: 700px;
+        margin: 0 auto 25px;
+    }
+
+    .product-info .title {
+        text-align: center;
+    }
+
+    .product-info .description {
+        max-width: 700px;
+        text-align-last: center;
+        margin: 0 auto 25px;
+    }
+
+}
+
+@media(min-width:1140px) {
+
+    .header {
+        margin-bottom: 80px;
+    }
+
+    main .product-container {
+        display: flex;
+        gap: 80px;
+        align-items: flex-end;
+    }
+
+    .product-image {
+        display: none;
+    }
+
+    .big-product-image {
+        flex-shrink: 0;
+        display: block;
+        width: 465px;
+
+
+    }
+
+    .big-product-image .product-image {
+        width: 100%;
+        height: 400px;
+        display: block;
+        margin-bottom: 55px;
+    }
+
+    .big-product-image .allcards {
+        margin-bottom: 0;
+    }
+
+    .product-info {
+        flex: 1;
+        padding-bottom: 0;
+    }
+
+    .product-info .title {
+        font-size: 35px;
+        margin-bottom: 30x;
+    }
+
+    .product-info .price {
+        gap: 50px;
+        margin-bottom: 30px ;
+        justify-content: left;
+
+    }
+
+
+    .product-info .allcards {
+        display: none;
+    }
+    .buy {
+    width: 145px;
+}
+
+
+
+}

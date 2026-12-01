@@ -1,0 +1,418 @@
+/* ======================================= 
+        FONTS
+=======================================*/
+
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 400;
+    src: url(../fonts/vazir/Vazirmatn-Regular.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: "VazirmatnBold";
+    font-style: normal;
+    font-weight: 700;
+    src: url(../fonts/vazir/Vazirmatn-Bold.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: "VazirmatnMedium";
+    font-style: normal;
+    font-weight: 500;
+    src: url(../fonts/vazir/Vazirmatn-Medium.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: "VazirmatnLight";
+    font-style: normal;
+    font-weight: 300;
+    src: url(../fonts/vazir/Vazirmatn-Light.ttf) format(truetype);
+}
+
+
+/* ======================================= 
+        variables
+=======================================*/
+
+
+:root {
+
+    --background-color: #f1f5f9;
+    --text: #1E2938;
+    --cards: #fff;
+    --border: #e2e6f0;
+    --accent: #ef4444;
+    --primary: #2563eb;
+    --seccendary: #647488;
+
+    --h1: 70px;
+    --h2: 28px;
+    --h3: 16px;
+    --small: 14px;
+
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+}
+
+
+
+/* ======================================= 
+        RESET-Code
+=======================================*/
+
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Vazirmatn", serif;
+    direction: rtl;
+
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+input{
+       /* ریست کد های input چیست*/
+    outline: none;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+img{
+    width: 100%;
+    height: auto;
+}
+
+.container {
+    max-width: 1266.66px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+
+/* ======================================= 
+        HEADER
+=======================================*/
+
+
+.header {
+    margin-bottom: var(--sp-2);
+    margin-bottom: var(--sp-6);
+}
+
+
+/* .top-bar */
+
+.top-bar {
+    padding: var(--sp-5) 0;
+}
+
+.top-bar .container {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+}
+
+ /* navigation-bar */
+
+.top-bar nav {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+    flex-shrink: 0;
+}
+
+.top-bar .nav-link {
+    color: #000;
+    font-size: 20px;
+    display: block;
+
+    transition: color 0.3s;
+}
+
+.top-bar .nav-link:hover {
+    color: var(--primary);
+}
+
+    /* Search-bar */
+
+.top-bar form{
+    flex: 1;
+    height: 50px;
+    position:relative;
+}
+
+.top-bar input{
+    width: 100%;
+    height: 100%;
+
+    padding: var(--sp-1) var(--sp-4);
+    padding-right: 90px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text);
+    font-size: 15px;
+
+}
+
+.top-bar input:focus{
+    outline: var(--primary);
+}
+
+.top-bar input::placeholder{
+    color: var(--seccendary);
+    font-weight: 700;
+    text-align: left;
+}
+
+.top-bar button{
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    height: 100%;
+    width: 70px; /*how to manage width for responsive*/
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 20px;
+}
+
+    /* LOGO */
+.brand{
+    flex-shrink: 0;
+    width: 105px;
+}
+.brand img{
+    /*width and max-widt dosent worked why?*/
+    
+    object-fit: contain;
+    display: block;
+}
+
+        /* bottom-bar */
+
+.bottom-bar{
+    background-color: var(--background-color);
+    padding: var(--sp-5) 0;
+}
+
+.bottom-bar .container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bottom-bar .nav{
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+}
+
+
+.bottom-bar .nav .nav-link{
+    color: var(--text);
+    font-weight: 700;
+    transition: color 0.3s;
+    /*تایپو گرافی که به من دادی اصلا به تصویر نمیخوره*/
+}
+
+.bottom-bar .nav .nav-link:hover{
+    color: var(--primary);
+}
+
+
+/* ======================================= 
+        Main
+=======================================*/
+
+
+.main .container{
+    display: flex;
+    gap: var(--sp-6);
+}
+
+
+  /* hero section */
+
+.hero{
+    flex: 1;
+    min-width: 0;   
+}
+
+  /* banner */
+
+.hero .banner{
+    background-image: linear-gradient(
+                        to left ,
+                        rgb(36, 36, 97),
+                        rgb(99, 99, 164)
+    );
+    background-size: cover;
+    background-repeat: no-repeat;
+   
+    padding: var(--sp-6);
+    margin-bottom: var(--sp-6);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+
+}
+
+
+.hero .banner .discount{
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: var(--cards);
+    background-color: var(--accent);
+
+    width: 120px;
+    height: 35px;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: var(--sp-3);
+
+    /* چرا متن داخل اینجا یذره بالاتره از حال عادیه انگار پدینگ پایین داره ولی این مورد جزو مواردیه که کد خراب میکنه */
+}   
+
+
+.hero .banner .title{
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1;
+    color: #fff;
+    /* این چه line-height:  خدایی جخبره; */
+
+    margin-bottom: var(--sp-3);
+
+    /* font-weight: کار نمیکنه چرا;  تایپو گرافیی که دادی خیلی بده*/
+}
+
+.hero .banner .text{
+    color: #f1f5f9;
+    margin-bottom: var(--sp-3);
+    font-weight: 500;
+    font-size: 16px;
+}
+
+
+.hero .banner .visit-product{
+    width: 175px;
+    min-height: 45px;
+    
+    color: #fff;
+    background-color: var(--primary);
+
+    font-size: 16px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+}
+
+
+        /* header-section */
+
+.header-section{
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--sp-4);
+}    
+
+.header-section .title{
+    color: var(--text);
+    font-weight: 700;
+    font-size: 18px;
+    margin-left: var(--sp-3);
+}
+
+.header-section .drop-down{
+    font-size: 16px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4);
+
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+
+    width: 150px;
+    height: 40px;
+    padding: var(--sp-3);
+
+    margin-left: auto;
+}
+
+.header-section .nav-icon{
+    display: flex;
+    gap: var(--sp-3);
+    padding: var(--sp-1);
+    border: 2px solid var(--border);
+    border-radius: 5px;
+}
+
+.header-section .nav-icon .nav-link{
+    font-size: 18px;
+    display: block;
+
+    transition: color 0.3s;
+}
+
+.header-section .nav-icon .nav-link:hover{
+    color: var(--primary);
+}
